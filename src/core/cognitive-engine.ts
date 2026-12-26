@@ -36,7 +36,7 @@ export class CognitiveEngine {
   }
 
   private setupRoutes() {
-    this.app.get('/health', (req, res) => ({
+    this.app.get('/health', (_req, _res) => ({
       status: 'healthy',
       timestamp: new Date().toISOString()
     }));
@@ -47,7 +47,7 @@ export class CognitiveEngine {
       res.json(result);
     });
 
-    this.app.get('/api/insights', async (req, res) => {
+    this.app.get('/api/insights', async (_req, res) => {
       res.json({ insights: [] });
     });
   }
@@ -67,7 +67,7 @@ export class CognitiveEngine {
     });
   }
 
-  async dream(input: DreamInput): Promise<DreamResult> {
+  async dream(_input: DreamInput): Promise<DreamResult> {
     const startTime = Date.now();
 
     // TODO: Implement actual cognitive processing
