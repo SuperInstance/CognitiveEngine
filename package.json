@@ -13,17 +13,16 @@
   "bugs": {
     "url": "https://github.com/SuperInstance/CognitiveEngine/issues"
   },
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "dist/index.mjs",
+  "types": "dist/index.d.mts",
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsup",
-    "start": "node dist/index.js",
+    "start": "node dist/index.mjs",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
     "lint": "eslint src/",
-    "type-check": "tsc --noEmit",
-    "migrate": "node dist/migrate.js"
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "express": "^5.2.1",
@@ -62,5 +61,14 @@
     "patterns",
     "intelligence",
     "engine"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist"
   ]
 }
