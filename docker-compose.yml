@@ -33,7 +33,7 @@ services:
   cognitive-engine:
     build:
       context: .
-      dockerfile: docker/Dockerfile
+      dockerfile: Dockerfile
     ports:
       - "4000:4000"
     environment:

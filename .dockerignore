@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.github
+.env
+docs
+examples
+extracted-tools
+assets
+*.md
